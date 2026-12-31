@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#091324" />
+  <title>2027 · С Новым годом!</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Падающий снег -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Золотые искры при переходе -->
+  <div id="sparkle-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- ==================== СТРАНИЦА 1: ВХОД ==================== -->
+    <section id="screen-intro" class="screen screen--active" aria-label="Вход">
+      <div class="intro-content">
+        <div class="poster-frame">
+          <img
+            src="assets/vhod-santa.jpg"
+            alt="А ты хорошо себя вела?"
+            class="poster-img"
+            draggable="false"
+          />
+          <div class="poster-shine" aria-hidden="true"></div>
+        </div>
+
+        <div class="intro-actions" id="intro-actions">
+          <button type="button" class="btn-magic btn-yes" id="btn-yes">
+            <span>Да, конечно!</span>
+            <span class="btn-arrow" aria-hidden="true">✨</span>
+          </button>
+
+          <button type="button" class="btn-playful btn-no" id="btn-no">
+            Нет 😅
+          </button>
+        </div>
+
+        <p class="intro-hint" id="intro-hint" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ==================== СТРАНИЦА 2: ПОЗДРАВЛЕНИЕ ==================== -->
+    <section id="screen-greeting" class="screen" aria-label="Поздравление с Новым годом">
+      <div class="greeting-bg" aria-hidden="true">
+        <img src="assets/bg-cat.jpg" alt="" class="greeting-bg__img" />
+        <div class="greeting-bg__scrim"></div>
+      </div>
+
+      <div class="greeting-layout">
+        <header class="greeting-header">
+          <div class="year-badge">
+            <span class="year-star">✦</span>
+            <span class="year-text">2027</span>
+            <span class="year-star">✦</span>
+          </div>
+          <h1 class="greeting-title">С Новым годом!</h1>
+          <p class="greeting-subtitle">Написал для тебя пару тёплых слов</p>
+        </header>
+
+        <!-- Карусель письма: 1-й лист + ~1/3 второго листа справа -->
+        <div class="letter-section">
+          <div
+            class="letter-carousel"
+            id="letter-carousel"
+            role="region"
+            aria-label="Письмо от руки"
+          >
+            <article class="letter-card" data-index="0">
+              <button
+                type="button"
+                class="letter-card__trigger"
+                data-zoom-index="0"
+                aria-label="Открыть первую страницу письма крупно"
+              >
+                <img
+                  src="assets/letter-1.jpg"
+                  alt="Письмо — страница 1"
+                  class="letter-card__img"
+                  loading="eager"
+                />
+                <span class="letter-card__badge">1 / 2</span>
+                <span class="letter-card__zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </span>
+              </button>
+            </article>
+
+            <article class="letter-card" data-index="1">
+              <button
+                type="button"
+                class="letter-card__trigger"
+                data-zoom-index="1"
+                aria-label="Открыть вторую страницу письма крупно"
+              >
+                <img
+                  src="assets/letter-2.jpg"
+                  alt="Письмо — страница 2"
+                  class="letter-card__img"
+                  loading="eager"
+                />
+                <span class="letter-card__badge">2 / 2</span>
+                <span class="letter-card__zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </span>
+              </button>
+            </article>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="tablist" aria-label="Страницы письма">
+              <button
+                type="button"
+                class="dot dot--active"
+                data-slide="0"
+                aria-label="Страница 1"
+                aria-selected="true"
+              ></button>
+              <button
+                type="button"
+                class="dot"
+                data-slide="1"
+                aria-label="Страница 2"
+                aria-selected="false"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Пространство, чтобы было хорошо видно котика в шарфике + кнопка перехода -->
+        <div class="greeting-footer">
+          <button type="button" class="btn-magic btn-next" id="btn-to-ending">
+            <span>Дальше</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Стикер котика сбоку в углу -->
+      <button
+        type="button"
+        class="corner-sticker"
+        id="corner-sticker"
+        aria-label="Стикер котик"
+      >
+        <span class="sticker-bubble" id="sticker-bubble" aria-live="polite">Мяу! 🐾</span>
+        <img src="assets/sticker.webp" alt="Котик-стикер" class="corner-sticker__img" />
+      </button>
+    </section>
+
+    <!-- ==================== СТРАНИЦА 3: ЗАВЕРШЕНИЕ ==================== -->
+    <section id="screen-ending" class="screen" aria-label="Завершение">
+      <div class="ending-content">
+        <div class="ending-card">
+          <img
+            src="assets/ending.jpg"
+            alt="А ты попи помыв?"
+            class="ending-img"
+            draggable="false"
+          />
+        </div>
+
+        <button type="button" class="btn-magic btn-back" id="btn-back-to-letter">
+          <span class="btn-arrow" aria-hidden="true">←</span>
+          <span>Вернуться к письму</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ЛАЙТБОКС ПРИБЛИЖЕНИЯ ПИСЬМА ==================== -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Просмотр письма крупно"
+    hidden
+  >
+    <div class="lightbox__topbar">
+      <span class="lightbox__counter" id="lightbox-counter">Страница 1 из 2</span>
+      <div class="lightbox__actions">
+        <button type="button" class="lightbox__icon-btn" id="lightbox-zoom-btn" aria-label="Увеличить или уменьшить">
+          🔍 1.8×
+        </button>
+        <button type="button" class="lightbox__icon-btn lightbox__close" id="lightbox-close" aria-label="Закрыть">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox__stage" id="lightbox-stage">
+      <img id="lightbox-img" class="lightbox__img" src="assets/letter-1.jpg" alt="Письмо крупно" />
+    </div>
+
+    <div class="lightbox__bottombar">
+      <button type="button" class="lightbox__nav-btn" id="lightbox-prev">← Страница 1</button>
+      <button type="button" class="lightbox__nav-btn" id="lightbox-next">Страница 2 →</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
